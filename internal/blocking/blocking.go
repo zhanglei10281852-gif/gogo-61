@@ -103,7 +103,7 @@ type tracker struct {
 
 // fits reports whether a car still fits by length and weight.
 func (t *tracker) fits(c model.Car) bool {
-	return t.usedFt+c.LengthFt <= t.track.CapacityFt &&
+	return t.usedFt+c.LengthFt+t.slackFt <= t.track.CapacityFt &&
 		t.usedTons+c.GrossTons <= t.track.WeightLimitTons
 }
 
