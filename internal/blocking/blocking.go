@@ -101,9 +101,13 @@ type tracker struct {
 	longCarFt int
 }
 
-// fits reports whether a car still fits by length and weight.
+// fits reports whether a car still fits by length and weight. The length
+// check adds the per-car coupler slack because push charges the same slack
+// against usedFt; without it a car would pass the gate and then push the
+// track past its stated capacity, exactly the mismatch that sent the second
+// car onto a line it could not physically hold.
 func (t *tracker) fits(c model.Car) bool {
-	return t.usedFt+c.LengthFt <= t.track.CapacityFt &&
+	return t.usedFt+c.LengthFt+t.slackFt <= t.track.CapacityFt &&
 		t.usedTons+c.GrossTons <= t.track.WeightLimitTons
 }
 
